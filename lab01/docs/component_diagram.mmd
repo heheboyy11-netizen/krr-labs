@@ -1,0 +1,17 @@
+flowchart TB
+    Client[Пользователь / браузер] --> API[Presentation Layer: FastAPI]
+    API --> Schemas[Схемы Pydantic]
+    API --> BLL[Business Logic Layer: Services]
+    BLL --> DAL[Data Access Layer: Repositories]
+    DAL --> ORM[SQLAlchemy ORM]
+    ORM --> DB[(SQLite)]
+    subgraph Modules[Функциональные модули]
+      Users[Users]
+      Products[Products]
+      Cart[Cart]
+      Orders[Orders]
+      Payments[Payments]
+      Reviews[Reviews]
+    end
+    API --> Modules
+    Modules --> BLL

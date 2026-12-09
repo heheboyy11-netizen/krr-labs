@@ -1,0 +1,13 @@
+erDiagram
+    USERS ||--o{ ADDRESSES : has
+    USERS ||--o{ CARTS : owns
+    USERS ||--o{ ORDERS : places
+    USERS ||--o{ REVIEWS : writes
+    CATEGORIES ||--o{ PRODUCTS : contains
+    PRODUCTS ||--o| INVENTORY : stocked_in
+    CARTS ||--o{ CART_ITEMS : contains
+    PRODUCTS ||--o{ CART_ITEMS : selected
+    ORDERS ||--|{ ORDER_ITEMS : includes
+    PRODUCTS ||--o{ ORDER_ITEMS : ordered
+    ORDERS ||--o| PAYMENTS : paid_by
+    PRODUCTS ||--o{ REVIEWS : receives
