@@ -1,0 +1,15 @@
+@url = http://localhost:5000
+### POST: PassHash передается уже хешированным
+POST {{url}}/user
+Content-Type: application/json
+
+{"login":"example_user","passHash":"0123456789abcdef0123456789abcdef0123456789abcdef"}
+### GET
+GET {{url}}/user/1
+### PUT
+PUT {{url}}/user/1
+Content-Type: application/json
+
+{"login":"example_user_updated","passHash":"abcdef0123456789abcdef0123456789abcdef0123456789"}
+### DELETE
+DELETE {{url}}/user/1
